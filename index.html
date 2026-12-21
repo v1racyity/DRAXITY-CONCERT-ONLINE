@@ -37,8 +37,46 @@ section{padding:82px 0}.section-top{display:flex;justify-content:space-between;a
 <div class="tour-row"><div class="date">03.07.27</div><div><div class="city">УФА</div><div class="country">Россия</div></div><div class="venue">Площадка будет объявлена</div><a class="status" href="#booking">ОСТАВИТЬ ЗАЯВКУ ↗</a></div>
 <div class="tour-row"><div class="date">14.07.27</div><div><div class="city">МОСКВА · ФИНАЛ</div><div class="country">Россия · Финальный концерт тура</div></div><div class="venue">Площадка будет объявлена</div><a class="status" href="#booking">ОСТАВИТЬ ЗАЯВКУ ↗</a></div>
 </div></div></section>
-<section id="booking"><div class="wrap"><div class="section-top"><div><div class="tag">TICKET REQUEST</div><h2>ЗАЯВКА НА БИЛЕТ</h2></div><p>Заполни форму — заявка придёт организатору на почту. Оплата только после ручного подтверждения.</p></div><div class="booking-card"><form action="https://formsubmit.co/labsonoradigital@gmail.com" method="POST"><input type="hidden" name="_subject" value="Новая заявка на BABYCORE TOUR"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none"><label>ТВОЁ ИМЯ<input name="Имя покупателя" type="text" placeholder="Как к тебе обращаться?" required></label><label>ПОЧТА ДЛЯ ОТВЕТА<input name="Email покупателя" type="email" placeholder="name@example.com" required></label><label>ГОРОД КОНЦЕРТА<select name="Город и дата" id="tour-city" required><option value="">Выбери город</option><option>Москва — 16.01.2027</option><option>Санкт-Петербург — 30.01.2027</option><option>Казань — 13.02.2027</option><option>Нижний Новгород — 27.02.2027</option><option>Екатеринбург — 13.03.2027</option><option>Новосибирск — 27.03.2027</option><option>Краснодар — 10.04.2027</option><option>Сочи — 24.04.2027</option><option>Самара — 08.05.2027</option><option>Ростов-на-Дону — 22.05.2027</option><option>Воронеж — 05.06.2027</option><option>Пермь — 19.06.2027</option><option>Уфа — 03.07.2027</option><option>Москва — финал — 14.07.2027</option></select></label><label>КОЛИЧЕСТВО БИЛЕТОВ<input name="Количество билетов" type="number" min="1" max="10" value="1" required></label><label>ПОЖЕЛАНИЯ (НЕОБЯЗАТЕЛЬНО)<textarea name="Комментарий" rows="3" placeholder="Например, вопросы по билетам"></textarea></label><button class="btn" type="submit">ОТПРАВИТЬ ЗАЯВКУ ♡</button><p class="form-note">Это запрос на бронирование, а не оплаченный билет. Мы ответим на указанную почту после проверки заявки. Не отправляй платёжные данные через эту форму.</p></form></div></div></section><section id="about"><div class="wrap"><div class="section-top"><div><div class="tag">ABOUT BABYCORE</div><h2>ЭТО НАШ МИР</h2></div><p>Концертное шоу DRAXITY — музыка, энергия и эстетика babycore вживую.</p></div><div class="about-grid"><div class="about-card"><div class="num">01 / THE SHOW</div><h3>НОВОЕ ШОУ</h3><p>Специальная концертная программа BABYCORE TOUR. Подробности и гости будут объявлены ближе к началу тура.</p></div><div class="about-card"><div class="num">02 / THE TICKETS</div><h3>БИЛЕТЫ</h3><p>Информация о ценах, категориях и начале продаж появится на этой странице. Покупка пока не открыта.</p></div></div></div></section>
+<section id="booking"><div class="wrap"><div class="section-top"><div><div class="tag">TICKET REQUEST</div><h2>ЗАЯВКА НА БИЛЕТ</h2></div><p>Заполни форму — заявка придёт организатору на почту. Оплата только после ручного подтверждения.</p></div><div class="booking-card"><form action="https://formsubmit.co/ajax/labsonoradigital@gmail.com" method="POST" id="ticket-request-form"><input type="hidden" name="_subject" value="Новая заявка на BABYCORE TOUR"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none"><label>ТВОЁ ИМЯ<input name="Имя покупателя" type="text" placeholder="Как к тебе обращаться?" required></label><label>ПОЧТА ДЛЯ ОТВЕТА<input name="Email покупателя" type="email" placeholder="name@example.com" required></label><label>ГОРОД КОНЦЕРТА<select name="Город и дата" id="tour-city" required><option value="">Выбери город</option><option>Москва — 16.01.2027</option><option>Санкт-Петербург — 30.01.2027</option><option>Казань — 13.02.2027</option><option>Нижний Новгород — 27.02.2027</option><option>Екатеринбург — 13.03.2027</option><option>Новосибирск — 27.03.2027</option><option>Краснодар — 10.04.2027</option><option>Сочи — 24.04.2027</option><option>Самара — 08.05.2027</option><option>Ростов-на-Дону — 22.05.2027</option><option>Воронеж — 05.06.2027</option><option>Пермь — 19.06.2027</option><option>Уфа — 03.07.2027</option><option>Москва — финал — 14.07.2027</option></select></label><label>КОЛИЧЕСТВО БИЛЕТОВ<input name="Количество билетов" type="number" min="1" max="10" value="1" required></label><label>ПОЖЕЛАНИЯ (НЕОБЯЗАТЕЛЬНО)<textarea name="Комментарий" rows="3" placeholder="Например, вопросы по билетам"></textarea></label><button class="btn" type="submit">ОТПРАВИТЬ ЗАЯВКУ ♡</button><p class="form-note" id="form-status" role="status" aria-live="polite">Это запрос на бронирование, а не оплаченный билет. Мы ответим на указанную почту после проверки заявки. Не отправляй платёжные данные через эту форму.</p></form></div></div></section><section id="about"><div class="wrap"><div class="section-top"><div><div class="tag">ABOUT BABYCORE</div><h2>ЭТО НАШ МИР</h2></div><p>Концертное шоу DRAXITY — музыка, энергия и эстетика babycore вживую.</p></div><div class="about-grid"><div class="about-card"><div class="num">01 / THE SHOW</div><h3>НОВОЕ ШОУ</h3><p>Специальная концертная программа BABYCORE TOUR. Подробности и гости будут объявлены ближе к началу тура.</p></div><div class="about-card"><div class="num">02 / THE TICKETS</div><h3>БИЛЕТЫ</h3><p>Информация о ценах, категориях и начале продаж появится на этой странице. Покупка пока не открыта.</p></div></div></div></section>
 <section id="faq"><div class="wrap"><div class="section-top"><div><div class="tag">GOOD TO KNOW</div><h2>ВОПРОСЫ</h2></div></div><div class="faq"><strong>Как купить билет?</strong><p>Оставь заявку на выбранный город. Организатор вручную подтвердит наличие билета и сообщит дальнейшие шаги по оплате.</p></div><div class="faq"><strong>Где будут проходить концерты?</strong><p>Города и даты указаны в расписании. Площадки и адреса добавим после подтверждения.</p></div><div class="faq"><strong>Могут ли измениться даты?</strong><p>Маршрут предварительный. Заявка не является оплаченным билетом; дождись подтверждения организатора и уточнения площадки.</p></div></div></section>
 </main>
 <footer class="wrap"><div class="footer-brand">DRAXITY®</div><span>BABYCORE TOUR · JANUARY — JULY 2027</span><span>© 2026 DRAXITY</span></footer>
-<script>document.querySelectorAll('.tour-row .status[href="#booking"]').forEach(function(link){link.addEventListener('click',function(){var row=link.closest('.tour-row');var city=row.querySelector('.city').textContent.trim();var date=row.querySelector('.date').textContent.trim();var select=document.getElementById('tour-city');var opts=Array.from(select.options);var target=opts.find(function(o){return o.textContent.toUpperCase().startsWith(city.replace(' · ФИНАЛ','')) && o.textContent.includes(date.slice(0,2)+'.'+date.slice(3,5));});if(city.includes('ФИНАЛ')) target=opts.find(function(o){return o.textContent.includes('финал');});if(target) select.value=target.value;});});</script></body></html>
+<script>
+(function(){
+ var form=document.getElementById('ticket-request-form');
+ if(form){
+  form.addEventListener('submit',async function(event){
+   event.preventDefault();
+   if(!form.reportValidity()) return;
+   var button=form.querySelector('button[type="submit"]');
+   var status=document.getElementById('form-status');
+   button.disabled=true;button.textContent='ОТПРАВЛЯЕМ…';
+   status.textContent='Отправляем заявку. Не закрывай страницу…';
+   try{
+    var response=await fetch('https://formsubmit.co/ajax/labsonoradigital@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+    var result=await response.json();
+    if(response.ok && (result.success==='true' || result.success===true || result.message)){
+     form.reset();
+     status.textContent='Заявка отправлена! Спасибо 💗 Проверь почту, если FormSubmit запросит подтверждение адреса.';
+     status.style.color='#16834a';
+    }else{
+     throw new Error((result.message)||'Сервис не подтвердил отправку. Проверь активацию почты FormSubmit.');
+    }
+   }catch(error){
+    status.textContent='Не удалось отправить заявку: '+error.message+'. Попробуй ещё раз чуть позже.';
+    status.style.color='#c0395b';
+   }finally{
+    button.disabled=false;button.textContent='ОТПРАВИТЬ ЗАЯВКУ ♡';
+   }
+  });
+ }
+ document.querySelectorAll('.tour-row .status[href="#booking"]').forEach(function(link){
+  link.addEventListener('click',function(){
+   var row=link.closest('.tour-row'),city=row.querySelector('.city').textContent.trim(),date=row.querySelector('.date').textContent.trim(),select=document.getElementById('tour-city'),opts=Array.from(select.options);
+   var target=opts.find(function(o){return o.textContent.toUpperCase().startsWith(city.replace(' · ФИНАЛ','')) && o.textContent.includes(date.slice(0,2)+'.'+date.slice(3,5));});
+   if(city.includes('ФИНАЛ')) target=opts.find(function(o){return o.textContent.includes('финал');});
+   if(target) select.value=target.value;
+  });
+ });
+})();
+</script></body></html>
