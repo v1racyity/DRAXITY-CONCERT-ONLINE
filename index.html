@@ -37,60 +37,142 @@ section{padding:82px 0}.section-top{display:flex;justify-content:space-between;a
 <div class="tour-row"><div class="date">03.07.27</div><div><div class="city">УФА</div><div class="country">Россия</div></div><div class="venue">Площадка будет объявлена</div><a class="status" href="#booking">ОСТАВИТЬ ЗАЯВКУ ↗</a></div>
 <div class="tour-row"><div class="date">14.07.27</div><div><div class="city">МОСКВА · ФИНАЛ</div><div class="country">Россия · Финальный концерт тура</div></div><div class="venue">Площадка будет объявлена</div><a class="status" href="#booking">ОСТАВИТЬ ЗАЯВКУ ↗</a></div>
 </div></div></section>
-<section id="booking"><div class="wrap"><div class="section-top"><div><div class="tag">DEMO CHECKOUT · NO REAL PAYMENT</div><h2>ТВОЙ BABYCORE БИЛЕТ</h2></div><p>Выбери концерт и количество билетов. Здесь можно пройти демонстрацию покупки — деньги не списываются.</p></div><div class="booking-card"><form id="demo-checkout"><label>ГОРОД И ДАТА<select id="tour-city" required><option value="">Выбери концерт</option><option>Москва — 16.01.2027</option><option>Санкт-Петербург — 30.01.2027</option><option>Казань — 13.02.2027</option><option>Нижний Новгород — 27.02.2027</option><option>Екатеринбург — 13.03.2027</option><option>Новосибирск — 27.03.2027</option><option>Краснодар — 10.04.2027</option><option>Сочи — 24.04.2027</option><option>Самара — 08.05.2027</option><option>Ростов-на-Дону — 22.05.2027</option><option>Воронеж — 05.06.2027</option><option>Пермь — 19.06.2027</option><option>Уфа — 03.07.2027</option><option>Москва — финал — 14.07.2027</option></select></label><label>КОЛИЧЕСТВО БИЛЕТОВ<input id="ticket-quantity" type="number" min="1" max="10" value="1" required></label><label>ИМЯ НА ДЕМОБИЛЕТЕ<input id="ticket-name" type="text" maxlength="50" placeholder="Например, Alex" required></label><label>ПРОМОКОД<input id="promo-code" type="text" maxlength="30" placeholder="Введи промокод, например BABYCORE10" autocomplete="off"></label><button class="btn dark" type="button" id="apply-promo">ПРИМЕНИТЬ ПРОМОКОД</button><p class="form-note" id="promo-status" role="status" aria-live="polite">Демо-коды: BABYCORE10 · PINK15 · DRAXITY20</p><div style="display:grid;gap:8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:16px;font-size:13px"><span>Стоимость без скидки</span><strong id="ticket-subtotal">1 400 ₽</strong></div><div style="display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--hot)"><span>Скидка</span><strong id="ticket-discount">— 0 ₽</strong></div><div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:8px"><span style="font-weight:800">ИТОГО</span><strong id="ticket-total" style="font:800 25px Unbounded;color:var(--hot);white-space:nowrap">1 400 ₽</strong></div></div><p class="form-note">ДЕМО-РЕЖИМ: кнопка ниже не подключена к банку, платёжному сервису или реальному списанию. Не вводи данные карты — они не нужны.</p><button class="btn" id="demo-pay" type="submit">ИМИТИРОВАТЬ ОПЛАТУ ♡</button><p class="form-note" id="form-status" role="status" aria-live="polite">После демонстрации появится электронный демобилет с отметкой «НЕ ДАЁТ ПРАВА НА ПОСЕЩЕНИЕ».</p></form><div id="demo-ticket" hidden style="margin-top:24px;border:2px dashed var(--hot);border-radius:18px;padding:24px;background:#fff0f6"><div class="tag">DEMO ORDER · NOT VALID FOR ENTRY</div><h3 style="font:800 28px Unbounded;letter-spacing:-.07em;margin:14px 0">BABYCORE TOUR</h3><p id="ticket-details" style="line-height:1.8"></p><div style="font:800 11px Unbounded;color:var(--hot);letter-spacing:.12em">DEMO TICKET · НЕ ЯВЛЯЕТСЯ БИЛЕТОМ НА КОНЦЕРТ</div><button type="button" class="btn dark" id="print-ticket" style="margin-top:18px">СОХРАНИТЬ / ПЕЧАТЬ</button></div></div></div></section>
+<section id="booking"><div class="wrap"><div class="section-top"><div><div class="tag">DEMO CHECKOUT · NO REAL PAYMENT</div><h2>ТВОЙ BABYCORE БИЛЕТ</h2></div><p>Выбери концерт и количество билетов. Здесь можно пройти демонстрацию покупки — деньги не списываются.</p></div><div class="booking-card"><form id="demo-checkout"><label>ГОРОД И ДАТА<select id="tour-city" required><option value="">Выбери концерт</option><option>Москва — 16.01.2027</option><option>Санкт-Петербург — 30.01.2027</option><option>Казань — 13.02.2027</option><option>Нижний Новгород — 27.02.2027</option><option>Екатеринбург — 13.03.2027</option><option>Новосибирск — 27.03.2027</option><option>Краснодар — 10.04.2027</option><option>Сочи — 24.04.2027</option><option>Самара — 08.05.2027</option><option>Ростов-на-Дону — 22.05.2027</option><option>Воронеж — 05.06.2027</option><option>Пермь — 19.06.2027</option><option>Уфа — 03.07.2027</option><option>Москва — финал — 14.07.2027</option></select></label><label>КОЛИЧЕСТВО БИЛЕТОВ<input id="ticket-quantity" type="number" min="1" max="10" value="1" required></label><label>ИМЯ НА ДЕМОБИЛЕТЕ<input id="ticket-name" type="text" maxlength="50" placeholder="Например, Alex" required></label><label>ПОЧТА ДЛЯ ЭЛЕКТРОННОГО БИЛЕТА<input id="ticket-email" type="email" maxlength="120" placeholder="name@example.com" autocomplete="email" required></label><label>ПРОМОКОД<input id="promo-code" type="text" maxlength="30" placeholder="Введи промокод, например BABYCORE10" autocomplete="off"></label><button class="btn dark" type="button" id="apply-promo">ПРИМЕНИТЬ ПРОМОКОД</button><p class="form-note" id="promo-status" role="status" aria-live="polite">Демо-коды: BABYCORE10 · PINK15 · DRAXITY20</p><div style="display:grid;gap:8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:16px;font-size:13px"><span>Стоимость без скидки</span><strong id="ticket-subtotal">1 400 ₽</strong></div><div style="display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--hot)"><span>Скидка</span><strong id="ticket-discount">— 0 ₽</strong></div><div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:8px"><span style="font-weight:800">ИТОГО</span><strong id="ticket-total" style="font:800 25px Unbounded;color:var(--hot);white-space:nowrap">1 400 ₽</strong></div></div><p class="form-note">ДЕМО-РЕЖИМ: кнопка ниже не подключена к банку, платёжному сервису или реальному списанию. Не вводи данные карты — они не нужны.</p><button class="btn" id="demo-pay" type="submit">ИМИТИРОВАТЬ ОПЛАТУ ♡</button><p class="form-note" id="form-status" role="status" aria-live="polite">После демонстрации появится электронный демобилет с отметкой «НЕ ДАЁТ ПРАВА НА ПОСЕЩЕНИЕ».</p></form><div id="demo-ticket" hidden style="margin-top:24px;border:2px dashed var(--hot);border-radius:18px;padding:24px;background:#fff0f6"><div class="tag">DEMO ORDER · NOT VALID FOR ENTRY</div><h3 style="font:800 28px Unbounded;letter-spacing:-.07em;margin:14px 0">BABYCORE TOUR</h3><p id="ticket-details" style="line-height:1.8"></p><div style="font:800 11px Unbounded;color:var(--hot);letter-spacing:.12em">DEMO TICKET · НЕ ЯВЛЯЕТСЯ БИЛЕТОМ НА КОНЦЕРТ</div><button type="button" class="btn dark" id="print-ticket" style="margin-top:18px">СОХРАНИТЬ / ПЕЧАТЬ</button></div></div></div></section>
 <section id="about"><div class="wrap"><div class="section-top"><div><div class="tag">ABOUT BABYCORE</div><h2>ЭТО НАШ МИР</h2></div><p>Концертное шоу DRAXITY — музыка, энергия и эстетика babycore вживую.</p></div><div class="about-grid"><div class="about-card"><div class="num">01 / THE SHOW</div><h3>НОВОЕ ШОУ</h3><p>Специальная концертная программа BABYCORE TOUR. Подробности и гости будут объявлены ближе к началу тура.</p></div><div class="about-card"><div class="num">02 / THE TICKETS</div><h3>БИЛЕТЫ</h3><p>Демонстрационная стоимость — 1 400 ₽ за билет. Реальной продажи и оплаты нет.</p></div></div></div></section>
 <section id="faq"><div class="wrap"><div class="section-top"><div><div class="tag">GOOD TO KNOW</div><h2>ВОПРОСЫ</h2></div></div><div class="faq"><strong>Как купить билет?</strong><p>Выбери город в блоке оформления и запусти демо-покупку. Деньги не списываются, демобилет не даёт права на посещение.</p></div><div class="faq"><strong>Где будут проходить концерты?</strong><p>Города и даты указаны в расписании. Площадки и адреса добавим после подтверждения.</p></div><div class="faq"><strong>Могут ли измениться даты?</strong><p>Маршрут предварительный. Заявка не является оплаченным билетом; дождись подтверждения организатора и уточнения площадки.</p></div></div></section>
 </main>
 <footer class="wrap"><div class="footer-brand">DRAXITY®</div><span>BABYCORE TOUR · JANUARY — JULY 2027</span><span>© 2026 DRAXITY</span></footer>
 <script>
 (function(){
- const select=document.getElementById('tour-city');
- const qty=document.getElementById('ticket-quantity');
- const total=document.getElementById('ticket-total');
- const form=document.getElementById('demo-checkout');
- const status=document.getElementById('form-status');
- const ticket=document.getElementById('demo-ticket');
- const price=1400;
- function updateTotal(){
-  const n=Math.max(1,Math.min(10,Number(qty.value)||1));
-  qty.value=n;
-  total.textContent=(price*n).toLocaleString('ru-RU')+' ₽';
- }
- qty.addEventListener('input',updateTotal);
- document.querySelectorAll('.tour-row .status[href="#booking"]').forEach(function(link){
-  link.addEventListener('click',function(){
-   const row=link.closest('.tour-row');
-   const city=row.querySelector('.city').textContent.trim();
-   const date=row.querySelector('.date').textContent.trim();
-   const opts=Array.from(select.options);
-   let target=opts.find(function(o){
-    return o.textContent.toUpperCase().startsWith(city.replace(' · ФИНАЛ','')) &&
-      o.textContent.includes(date.slice(0,2)+'.'+date.slice(3,5));
-   });
-   if(city.includes('ФИНАЛ')) target=opts.find(function(o){return o.textContent.includes('финал');});
-   if(target) select.value=target.value;
+  const pricePerTicket = 1400;
+  const promoCodes = { BABYCORE10: 10, PINK15: 15, DRAXITY20: 20 };
+  const select = document.getElementById('tour-city');
+  const qty = document.getElementById('ticket-quantity');
+  const totalEl = document.getElementById('ticket-total');
+  const subtotalEl = document.getElementById('ticket-subtotal');
+  const discountEl = document.getElementById('ticket-discount');
+  const form = document.getElementById('demo-checkout');
+  const status = document.getElementById('form-status');
+  const ticket = document.getElementById('demo-ticket');
+  const promoInput = document.getElementById('promo-code');
+  const promoStatus = document.getElementById('promo-status');
+  let appliedPromo = '';
+
+  function money(value) {
+    return Math.round(value).toLocaleString('ru-RU') + ' ₽';
+  }
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
+    });
+  }
+  function getQuantity() {
+    const value = Math.floor(Number(qty.value) || 1);
+    return Math.max(1, Math.min(10, value));
+  }
+  function calculate() {
+    const quantity = getQuantity();
+    qty.value = quantity;
+    const subtotal = pricePerTicket * quantity;
+    const rate = appliedPromo ? promoCodes[appliedPromo] : 0;
+    const discount = Math.round(subtotal * rate / 100);
+    const total = subtotal - discount;
+    subtotalEl.textContent = money(subtotal);
+    discountEl.textContent = '− ' + money(discount);
+    totalEl.textContent = money(total);
+    return {quantity, subtotal, discount, total, rate};
+  }
+  qty.addEventListener('input', calculate);
+  qty.addEventListener('change', calculate);
+
+  document.getElementById('apply-promo').addEventListener('click', function() {
+    const code = promoInput.value.trim().toUpperCase();
+    if (!code) {
+      appliedPromo = '';
+      promoStatus.textContent = 'Введи промокод. Демо-коды: BABYCORE10, PINK15, DRAXITY20.';
+      promoStatus.style.color = 'var(--muted)';
+      calculate();
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(promoCodes, code)) {
+      appliedPromo = code;
+      promoInput.value = code;
+      promoStatus.textContent = 'Промокод ' + code + ' применён — скидка ' + promoCodes[code] + '%.';
+      promoStatus.style.color = '#16834a';
+    } else {
+      appliedPromo = '';
+      promoStatus.textContent = 'Промокод не найден. Проверь написание.';
+      promoStatus.style.color = '#c43d68';
+    }
+    calculate();
   });
- });
- form.addEventListener('submit',function(e){
-  e.preventDefault();
-  if(!select.value){status.textContent='Сначала выбери город и дату.';return;}
-  const name=document.getElementById('ticket-name').value.trim();
-  if(!name){status.textContent='Укажи имя для демобилета.';return;}
-  const n=Number(qty.value);
-  const subtotal=price*n;\n  const discount=Math.round(subtotal*discountRate()/100);\n  const sum=subtotal-discount;
-  const btn=document.getElementById('demo-pay');
-  btn.disabled=true;btn.textContent='ИМИТАЦИЯ…';
-  status.textContent='Выполняется демонстрация оформления заказа…';
-  window.setTimeout(function(){
-   document.getElementById('ticket-details').innerHTML='<strong>Имя:</strong> '+escapeText(name)+'<br><strong>Событие:</strong> DRAXITY — BABYCORE TOUR<br><strong>Город:</strong> '+escapeText(select.value)+'<br><strong>Количество:</strong> '+n+'<br><strong>Промокод:</strong> '+(appliedPromo||'не использован')+'<br><strong>Скидка:</strong> '+discount.toLocaleString('ru-RU')+' ₽<br><strong>Демонстрационная сумма:</strong> '+sum.toLocaleString('ru-RU')+' ₽<br><strong>Статус:</strong> Условно успешно (демо)';
-   ticket.hidden=false;
-   status.textContent='Демонстрация завершена. Реального платежа не было, деньги не списывались.';
-   btn.disabled=false;btn.textContent='ИМИТИРОВАТЬ ОПЛАТУ ♡';
-   ticket.scrollIntoView({behavior:'smooth',block:'center'});
-  },1100);
- });
- function escapeText(value){return value.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
- document.getElementById('print-ticket').addEventListener('click',function(){window.print();});
- updateTotal();
+  promoInput.addEventListener('input', function() {
+    if (appliedPromo && promoInput.value.trim().toUpperCase() !== appliedPromo) {
+      appliedPromo = '';
+      promoStatus.textContent = 'Нажми «Применить промокод», чтобы проверить код.';
+      promoStatus.style.color = 'var(--muted)';
+      calculate();
+    }
+  });
+
+  document.querySelectorAll('.tour-row .status[href="#booking"]').forEach(function(link) {
+    link.addEventListener('click', function() {
+      const row = link.closest('.tour-row');
+      const city = row.querySelector('.city').textContent.trim();
+      const date = row.querySelector('.date').textContent.trim();
+      const options = Array.from(select.options);
+      let option = options.find(function(item) {
+        return item.textContent.toUpperCase().startsWith(city.replace(' · ФИНАЛ', '')) &&
+          item.textContent.includes(date.slice(0,2) + '.' + date.slice(3,5));
+      });
+      if (city.includes('ФИНАЛ')) {
+        option = options.find(function(item) { return item.textContent.includes('финал'); });
+      }
+      if (option) select.value = option.value;
+    });
+  });
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    if (!select.value) {
+      status.textContent = 'Сначала выбери город и дату.';
+      return;
+    }
+    const name = document.getElementById('ticket-name').value.trim();
+    const email = document.getElementById('ticket-email').value.trim();
+    if (!name || !email) {
+      status.textContent = 'Укажи имя и действующий адрес электронной почты.';
+      return;
+    }
+    const amounts = calculate();
+    const button = document.getElementById('demo-pay');
+    button.disabled = true;
+    button.textContent = 'ИМИТАЦИЯ…';
+    status.textContent = 'Демонстрируем оформление заказа… Реальная оплата не выполняется.';
+    ticket.hidden = true;
+    window.setTimeout(function() {
+      document.getElementById('ticket-details').innerHTML =
+        '<strong>Имя:</strong> ' + escapeHTML(name) +
+        '<br><strong>Email:</strong> ' + escapeHTML(email) +
+        '<br><strong>Событие:</strong> DRAXITY — BABYCORE TOUR' +
+        '<br><strong>Город:</strong> ' + escapeHTML(select.value) +
+        '<br><strong>Количество:</strong> ' + amounts.quantity +
+        '<br><strong>Промокод:</strong> ' + (appliedPromo || 'не использован') +
+        '<br><strong>Скидка:</strong> ' + money(amounts.discount) +
+        '<br><strong>Демонстрационная сумма:</strong> ' + money(amounts.total) +
+        '<br><strong>Статус:</strong> Условно успешно (демо)';
+      ticket.hidden = false;
+      status.textContent = 'Демо завершено. Деньги не списывались. Электронное письмо не отправлено — это только демонстрация.';
+      button.disabled = false;
+      button.textContent = 'ПОВТОРИТЬ ДЕМО ♡';
+      ticket.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 650);
+  });
+
+  document.getElementById('print-ticket').addEventListener('click', function() {
+    window.print();
+  });
+  calculate();
 })();
 </script></body></html>
